@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T14:36:16.962Z",
+    "updatedAt": "2026-12-18T14:36:20.079Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -10,6 +10,83 @@
     }
   },
   "milestones": [
+    {
+      "id": "m0",
+      "num": "M0",
+      "phase": "foundation",
+      "title": "Фундамент проекта",
+      "short": "Фундамент",
+      "dependsOn": [],
+      "summary": "То, что уже сделано: проект переименован, карта открывается, запуск и переключение камер работают. Это стартовая точка плана.",
+      "criteria": "Проект открывается в UE 5.9, карта TD_World запускается в Play, переключение камер работает.",
+      "tasks": [
+        {
+          "id": "m0t1",
+          "status": "done",
+          "statusAt": "2026-12-17T21:00:00Z",
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "title": "Переименование проекта в Terra Diverge",
+          "detail": "Проект, C++-модуль, цели сборки и конфигурация переименованы; отображаемое имя — Terra Diverge.",
+          "notes": []
+        },
+        {
+          "id": "m0t2",
+          "status": "done",
+          "statusAt": "2026-12-17T20:00:00Z",
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "title": "Полный бэкап перед переименованием",
+          "detail": "Создана полная копия проекта вне рабочей папки. Бэкап не попадает в репозитории.",
+          "notes": []
+        },
+        {
+          "id": "m0t3",
+          "status": "done",
+          "statusAt": "2026-12-17T22:00:00Z",
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "title": "Карта TD_World открывается",
+          "detail": "Редактор открывает карту, базовые ассеты игры и игровой режим на месте.",
+          "notes": []
+        },
+        {
+          "id": "m0t4",
+          "status": "done",
+          "statusAt": "2026-12-17T22:30:00Z",
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "title": "Запуск игры и переключение камер",
+          "detail": "Игра запускается в Play, камера меню и камера героя корректно переключаются.",
+          "notes": []
+        },
+        {
+          "id": "m0t5",
+          "status": "done",
+          "statusAt": "2026-12-18T00:00:00Z",
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "title": "C++-модуль TerraDiverge собирается",
+          "detail": "Модуль проекта компилируется, редактор видит проектный C++-код.",
+          "notes": []
+        }
+      ]
+    },
     {
       "id": "m2",
       "num": "M2",
@@ -98,83 +175,6 @@
           "status": "todo",
           "title": "Подготовить карту к ручной сборке мира",
           "detail": "Карта разбита на удобные участки и папки, включены нужные инструменты редактора для ручной работы.",
-          "notes": []
-        }
-      ]
-    },
-    {
-      "id": "m0",
-      "num": "M0",
-      "phase": "foundation",
-      "title": "Фундамент проекта",
-      "short": "Фундамент",
-      "dependsOn": [],
-      "summary": "То, что уже сделано: проект переименован, карта открывается, запуск и переключение камер работают. Это стартовая точка плана.",
-      "criteria": "Проект открывается в UE 5.9, карта TD_World запускается в Play, переключение камер работает.",
-      "tasks": [
-        {
-          "id": "m0t1",
-          "status": "done",
-          "statusAt": "2026-12-17T21:00:00Z",
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "title": "Переименование проекта в Terra Diverge",
-          "detail": "Проект, C++-модуль, цели сборки и конфигурация переименованы; отображаемое имя — Terra Diverge.",
-          "notes": []
-        },
-        {
-          "id": "m0t2",
-          "status": "done",
-          "statusAt": "2026-12-17T20:00:00Z",
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "title": "Полный бэкап перед переименованием",
-          "detail": "Создана полная копия проекта вне рабочей папки. Бэкап не попадает в репозитории.",
-          "notes": []
-        },
-        {
-          "id": "m0t3",
-          "status": "done",
-          "statusAt": "2026-12-17T22:00:00Z",
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "title": "Карта TD_World открывается",
-          "detail": "Редактор открывает карту, базовые ассеты игры и игровой режим на месте.",
-          "notes": []
-        },
-        {
-          "id": "m0t4",
-          "status": "done",
-          "statusAt": "2026-12-17T22:30:00Z",
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "title": "Запуск игры и переключение камер",
-          "detail": "Игра запускается в Play, камера меню и камера героя корректно переключаются.",
-          "notes": []
-        },
-        {
-          "id": "m0t5",
-          "status": "done",
-          "statusAt": "2026-12-18T00:00:00Z",
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "title": "C++-модуль TerraDiverge собирается",
-          "detail": "Модуль проекта компилируется, редактор видит проектный C++-код.",
           "notes": []
         }
       ]
