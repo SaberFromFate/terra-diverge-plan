@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T00:31:54.651Z",
+    "updatedAt": "2026-12-18T00:32:05.889Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -101,7 +101,7 @@
       "tasks": [
         {
           "id": "m1t1",
-          "status": "wip",
+          "status": "done",
           "title": "Убрать из проекта неиспользуемые плагины и модули",
           "detail": "Отключить и удалить всё, что не нужно игре, чтобы штатная сборка проходила без ошибок и проект не тянул лишние зависимости.",
           "notes": [],
@@ -110,7 +110,7 @@
             "name": "RiderFromFate",
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
-          "statusAt": "2026-12-18T00:31:54.651Z"
+          "statusAt": "2026-12-18T00:32:05.889Z"
         },
         {
           "id": "m1t2",
