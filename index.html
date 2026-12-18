@@ -486,7 +486,7 @@ footer a:hover{text-decoration:underline}
         <li><b>Repository permissions:</b> Contents → <b>Read and write</b>; Metadata → Read-only (уже включено).</li>
         <li>Создай токен, скопируй его и вставь сюда.</li>
       </ol>
-      <div class="auth-secure">Токен хранится только в этой вкладке (sessionStorage), не записывается в репозиторий и отправляется только на <code>api.github.com</code>. После закрытия вкладки его нужно ввести снова. Права проверяет GitHub: без прав на запись изменения отклонит сервер.</div>
+      <div class="auth-secure">Токен не записывается в репозиторий и отправляется только на <code>api.github.com</code>. С галочкой «Запомнить меня» он хранится в этом браузере (localStorage) и подставляется при следующих заходах; без галочки — только до закрытия вкладки. Кнопка «Выйти» стирает его. Права проверяет GitHub: без прав на запись изменения отклонит сервер.</div>
       <p style="margin:8px 0 0;font-size:.78rem;color:#8a8c93">Если ты не участник репозитория, просто закрой это окно — сайт работает в режиме чтения.</p>
     </div>
     <form id="authForm" style="margin-top:14px" autocomplete="off">
@@ -494,6 +494,10 @@ footer a:hover{text-decoration:underline}
         <label for="tokenInput">Personal access token</label>
         <input type="password" id="tokenInput" placeholder="github_pat_… или ghp_…" spellcheck="false" autocomplete="off">
         <span class="hint">Токен не отображается на экране. Не используй чужие токены и не вставляй токен с лишними правами.</span>
+      </div>
+      <div class="field">
+        <label class="check" for="rememberMe"><input type="checkbox" id="rememberMe" checked> Запомнить меня на этом устройстве</label>
+        <span class="hint">Токен останется в этом браузере, пока ты не нажмёшь «Выйти». Не включай на чужом или общем компьютере.</span>
       </div>
       <p class="modal-error" id="authError"></p>
       <div class="modal-actions">
@@ -538,6 +542,22 @@ footer a:hover{text-decoration:underline}
   };
   const RAW_PLAN = 'https://raw.githubusercontent.com/' + CFG.owner + '/' + CFG.repo + '/' + CFG.branch + '/' + CFG.path;
   const TOKEN_KEY = 'td_plan_gh_token_v1';
+  /* Токен: с «Запомнить меня» — в localStorage (живёт между заходами), без галочки — в sessionStorage (до закрытия вкладки). */
+  function saveToken(tk, remember){
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, tk); } catch (e) {}
+  }
+  function readToken(){
+    let tk = '';
+    try { tk = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    if (!tk){ try { tk = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {} }
+    return tk;
+  }
+  function clearToken(){
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
   const CYCLE = ['todo', 'wip', 'done', 'blocked', 'cancelled'];
   const STATUS = {
     done:      { label: 'Готово',        icon: '✓', role: 'завершил' },
@@ -1207,6 +1227,7 @@ footer a:hover{text-decoration:underline}
   const authModal = document.getElementById('authModal');
   const authForm = document.getElementById('authForm');
   const tokenInput = document.getElementById('tokenInput');
+  const rememberMe = document.getElementById('rememberMe');
   const authError = document.getElementById('authError');
   const authSubmit = document.getElementById('authSubmit');
   const editorModal = document.getElementById('editorModal');
@@ -1245,11 +1266,12 @@ footer a:hover{text-decoration:underline}
       me = user;
       isEditor = true;
       plan = normalizePlan(loaded);
-      sessionStorage.setItem(TOKEN_KEY, tk);
+      const remember = !!(rememberMe && rememberMe.checked);
+      saveToken(tk, remember);
       authModal.hidden = true;
       tokenInput.value = '';
       renderAll();
-      toast('Вход выполнен: @' + me.login + '. Режим редактирования включён.');
+      toast('Вход выполнен: @' + me.login + '. ' + (remember ? 'Токен сохранён в этом браузере — в следующий раз вход выполнится сам.' : 'Режим редактирования включён до закрытия вкладки.'));
     } catch (err){
       token = prev.token;
       me = prev.me;
@@ -1271,7 +1293,7 @@ footer a:hover{text-decoration:underline}
     me = null;
     isEditor = false;
     planSha = null;
-    sessionStorage.removeItem(TOKEN_KEY);
+    clearToken();
     try { plan = normalizePlan(await fetchPublicPlan()); } catch (e) {}
     renderAll();
     toast('Режим редактирования выключен.');
@@ -1789,8 +1811,7 @@ footer a:hover{text-decoration:underline}
       showLoadError(e);
       return;
     }
-    let saved = '';
-    try { saved = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    const saved = readToken();
     if (saved){
       const prev = { token: token, me: me, isEditor: isEditor, planSha: planSha };
       try {
@@ -1803,7 +1824,7 @@ footer a:hover{text-decoration:underline}
       } catch (e){
         token = prev.token; me = prev.me; isEditor = prev.isEditor; planSha = prev.planSha;
         isEditor = false; me = null; token = ''; planSha = null;
-        try { sessionStorage.removeItem(TOKEN_KEY); } catch (e2) {}
+        clearToken();
         pendingAuthError = 'Сохранённый вход больше не действует: ' + (e && e.message ? e.message : 'нужен новый токен');
       }
     }
