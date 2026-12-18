@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T11:03:51.475Z",
+    "updatedAt": "2026-12-18T11:05:08.422Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -213,7 +213,18 @@
           "status": "wip",
           "title": "Сделать суточный цикл",
           "detail": "Время идёт по игровым часам и минутам, солнце движется по небу, восходы и закаты выглядят убедительно.",
-          "notes": [],
+          "notes": [
+            {
+              "id": "nmxsvt5ja962v",
+              "author": {
+                "login": "SaberFromFate",
+                "name": "RiderFromFate",
+                "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+              },
+              "text": "Солнце по небу движется с точностью до 0,2 игровой минуты",
+              "createdAt": "2026-12-18T11:05:08.422Z"
+            }
+          ],
           "statusBy": {
             "login": "SaberFromFate",
             "name": "RiderFromFate",
