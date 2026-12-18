@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T21:09:00.264Z",
+    "updatedAt": "2026-12-18T22:55:29.370Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -326,10 +326,16 @@
         },
         {
           "id": "m3t3",
-          "status": "todo",
+          "status": "wip",
           "title": "Реализовать движение и физику тела",
           "detail": "Герой ходит, бегает, прыгает, приседает и не застревает в геометрии; скорость зависит от нагрузки и состояния.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-18T22:55:29.370Z"
         },
         {
           "id": "m3t4",
