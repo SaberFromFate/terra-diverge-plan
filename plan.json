@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T14:36:09.743Z",
+    "updatedAt": "2026-12-18T14:36:16.962Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -22,19 +22,6 @@
       "summary": "Базовые природные системы мира: небо, сутки, календарь, погода и сезоны. Мир строится вручную, поэтому здесь только общие для всех локаций условия.",
       "criteria": "В игре идёт время суток, солнце движется по небу, погода и сезоны меняются, ночью видно достаточно для игры.",
       "tasks": [
-        {
-          "id": "m2t1",
-          "status": "wip",
-          "title": "Настроить базовое небо и освещение",
-          "detail": "Дневное небо, солнце, атмосфера, туман и облака создают мрачное, но читаемое освещение.",
-          "notes": [],
-          "statusBy": {
-            "login": "SaberFromFate",
-            "name": "RiderFromFate",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
-          },
-          "statusAt": "2026-12-18T00:33:02.591Z"
-        },
         {
           "id": "m2t2",
           "status": "wip",
@@ -58,6 +45,19 @@
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
           "statusAt": "2026-12-18T00:33:18.229Z"
+        },
+        {
+          "id": "m2t1",
+          "status": "wip",
+          "title": "Настроить базовое небо и освещение",
+          "detail": "Дневное небо, солнце, атмосфера, туман и облака создают мрачное, но читаемое освещение.",
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-18T00:33:02.591Z"
         },
         {
           "id": "m2t3",
