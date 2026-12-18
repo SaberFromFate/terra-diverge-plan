@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T21:05:52.410Z",
+    "updatedAt": "2026-12-18T21:07:38.320Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -300,10 +300,16 @@
       "tasks": [
         {
           "id": "m3t1",
-          "status": "todo",
+          "status": "wip",
           "title": "Настроить ввод от первого лица",
           "detail": "Движение, обзор, прыжок, бег, приседание, взаимодействие и меню назначены на понятные клавиши и работают стабильно.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-18T21:07:38.320Z"
         },
         {
           "id": "m3t2",
