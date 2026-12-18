@@ -826,22 +826,47 @@ footer a:hover{text-decoration:underline}
     };
     return await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.path, { method: 'PUT', body: JSON.stringify(body) });
   }
+  function stampMeta(p){
+    p.meta = p.meta || {};
+    p.meta.updatedAt = new Date().toISOString();
+    p.meta.updatedBy = me ? { login: me.login, name: me.name, avatarUrl: me.avatarUrl } : null;
+  }
+  /* Сначала пишем сразу с последним известным SHA (один запрос к GitHub), а если SHA успел устареть —
+     сами подтягиваем свежий план, накладываем правку поверх него и повторяем. Интерфейс при этом
+     показывает изменение мгновенно (оптимистично) и откатывает его только при настоящей ошибке. */
   async function commit(mutator, message){
     if (!isEditor || !plan) return false;
     if (saving){ toast('Идёт сохранение — подожди пару секунд'); return false; }
+    const prevPlan = plan;
+    const prevSha = planSha;
+    let optimistic;
+    try {
+      optimistic = clone(plan);
+      mutator(optimistic);
+      stampMeta(optimistic);
+    } catch (e){
+      toast('Ошибка правки: ' + (e && e.message ? e.message : String(e)), 4000);
+      return false;
+    }
     saving = true;
+    plan = optimistic;
+    renderAll();
     let lastErr = null;
     try {
-      let remote = await fetchRemotePlan();
+      let next = optimistic;
+      let sha = prevSha;
+      let baseRemote = null;
       for (let attempt = 0; attempt < 3; attempt++){
-        const next = clone(normalizePlan(remote.data));
-        try { mutator(next); }
-        catch (e){ throw new Error('Ошибка правки: ' + (e && e.message ? e.message : String(e))); }
-        next.meta = next.meta || {};
-        next.meta.updatedAt = new Date().toISOString();
-        next.meta.updatedBy = me ? { login: me.login, name: me.name, avatarUrl: me.avatarUrl } : null;
+        if (!sha){
+          /* Нет известного SHA (например, после ручного обновления без него) — берём свежую версию из репозитория. */
+          baseRemote = await fetchRemotePlan();
+          sha = baseRemote.sha;
+          next = clone(normalizePlan(baseRemote.data));
+          mutator(next);
+          stampMeta(next);
+        }
         try {
-          const res = await putPlan(next, message, remote.sha);
+          const res = await putPlan(next, message, sha);
           plan = next;
           planSha = res.content.sha;
           saving = false;
@@ -851,12 +876,18 @@ footer a:hover{text-decoration:underline}
         } catch (err){
           lastErr = err;
           if (!isShaConflict(err) || attempt === 2) throw err;
-          /* Пока сохраняли, кто-то ещё изменил план: загружаем свежую версию из репозитория и повторяем правку поверх неё. */
-          remote = await fetchRemotePlan();
+          /* Пока сохраняли, кто-то ещё изменил план: загружаем свежую версию и повторяем правку поверх неё. */
+          const remote = await fetchRemotePlan();
+          sha = remote.sha;
+          next = clone(normalizePlan(remote.data));
+          mutator(next);
+          stampMeta(next);
         }
       }
       throw lastErr || new Error('неизвестная ошибка');
     } catch (err){
+      plan = prevPlan;
+      planSha = prevSha;
       saving = false;
       renderAll();
       console.error(err);
@@ -1585,27 +1616,37 @@ footer a:hover{text-decoration:underline}
       const tmp = m.tasks[idx]; m.tasks[idx] = m.tasks[idx + dir]; m.tasks[idx + dir] = tmp;
     }, 'План: задача «' + title + '» перемещена');
   }
-  function openNoteForm(msId, taskId){
+  function openNoteForm(msId, taskId, initialText){
     if (!isEditor) return;
     const ms = findMs(msId);
     const t = ms && ms.tasks.find(function(x){ return x.id === taskId; });
     if (!t) return;
+    const title = t.title;
     openForm({
       title: 'Заметка к задаче',
       submitLabel: 'Добавить заметку',
       fields: [
         { key: 'text', label: 'Текст заметки', type: 'textarea', required: true, placeholder: 'Мысль, вопрос, договорённость или уточнение по задаче', hint: 'Автор: @' + (me ? me.login : '') + ' — аватар, ник и время подставятся автоматически.' }
       ],
-      values: { text: '' },
-      onSubmit: async function(v){
-        return await commit(function(p){
+      values: { text: initialText || '' },
+      onSubmit: function(v){
+        /* Окно закрывается сразу, заметка появляется мгновенно; запись идёт фоном.
+           Если сохранить не удалось, окно откроется снова с тем же текстом, чтобы он не пропал. */
+        const text = v.text;
+        commit(function(p){
           const m = findMsIn(p, msId);
           const x = m && m.tasks.find(function(y){ return y.id === taskId; });
           if (!x) return;
           const author = { login: me.login, name: me.name, avatarUrl: me.avatarUrl };
           x.notes = x.notes || [];
-          x.notes.push({ id: uid('n'), author: author, text: v.text, createdAt: new Date().toISOString() });
-        }, 'План: заметка к задаче «' + t.title + '»');
+          x.notes.push({ id: uid('n'), author: author, text: text, createdAt: new Date().toISOString() });
+        }, 'План: заметка к задаче «' + title + '»').then(function(ok){
+          if (ok) return;
+          setTimeout(function(){
+            if (editorModal.hidden) openNoteForm(msId, taskId, text);
+          }, 0);
+        });
+        return true;
       }
     });
   }
