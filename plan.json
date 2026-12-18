@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T00:32:23.347Z",
+    "updatedAt": "2026-12-18T00:32:26.142Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -121,7 +121,7 @@
         },
         {
           "id": "m1t3",
-          "status": "wip",
+          "status": "done",
           "title": "Создать приватный репозиторий для исходников игры",
           "detail": "Отдельный приватный репозиторий для игры, не смешанный с публичным сайтом плана; в него попадают только исходники и конфигурация.",
           "notes": [],
@@ -130,7 +130,7 @@
             "name": "RiderFromFate",
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
-          "statusAt": "2026-12-18T00:32:23.347Z"
+          "statusAt": "2026-12-18T00:32:26.142Z"
         },
         {
           "id": "m1t4",
