@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T00:33:18.229Z",
+    "updatedAt": "2026-12-18T00:40:00.644Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -201,10 +201,16 @@
         },
         {
           "id": "m2t3",
-          "status": "todo",
+          "status": "wip",
           "title": "Добавить ночь и луну",
           "detail": "Ночью мир не проваливается в темноту: есть лунный свет и ночное небо; опасность ощущается за счёт видимости и звука.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-18T00:40:00.644Z"
         },
         {
           "id": "m2t4",
