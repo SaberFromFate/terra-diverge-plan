@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T00:32:45.956Z",
+    "updatedAt": "2026-12-18T00:33:02.591Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -175,10 +175,16 @@
       "tasks": [
         {
           "id": "m2t1",
-          "status": "todo",
+          "status": "wip",
           "title": "Настроить базовое небо и освещение",
           "detail": "Дневное небо, солнце, атмосфера, туман и облака создают мрачное, но читаемое освещение.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-18T00:33:02.591Z"
         },
         {
           "id": "m2t2",
