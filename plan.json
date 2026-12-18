@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T11:37:02.487Z",
+    "updatedAt": "2026-12-18T11:39:27.477Z",
     "updatedBy": {
       "login": "SilicArty17",
       "name": "SilicArty17",
@@ -175,10 +175,16 @@
         },
         {
           "id": "m1t5",
-          "status": "todo",
+          "status": "wip",
           "title": "Собрать и запустить тестовый билд",
           "detail": "Упакованная сборка запускается на чистой машине и доходит до карты.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SilicArty17",
+            "name": "SilicArty17",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/344509840?v=4"
+          },
+          "statusAt": "2026-12-18T11:39:27.477Z"
         },
         {
           "id": "m1t6",
