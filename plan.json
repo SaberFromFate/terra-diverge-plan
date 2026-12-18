@@ -2,11 +2,11 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T11:05:08.422Z",
+    "updatedAt": "2026-12-18T11:37:02.487Z",
     "updatedBy": {
-      "login": "SaberFromFate",
-      "name": "RiderFromFate",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+      "login": "SilicArty17",
+      "name": "SilicArty17",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/344509840?v=4"
     }
   },
   "milestones": [
@@ -114,10 +114,16 @@
         },
         {
           "id": "m1t2",
-          "status": "todo",
+          "status": "wip",
           "title": "Настроить штатную сборку редактора",
           "detail": "Полная сборка проекта проходит одной командой, служебные файлы сборки создаются автоматически.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SilicArty17",
+            "name": "SilicArty17",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/344509840?v=4"
+          },
+          "statusAt": "2026-12-18T11:37:02.487Z"
         },
         {
           "id": "m1t3",
