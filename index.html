@@ -803,49 +803,66 @@ footer a:hover{text-decoration:underline}
     }
     return slimUser(user);
   }
-  async function putPlan(next, message){
+  /* Перед каждой правкой берём свежую версию плана и её SHA, чтобы писать поверх актуального состояния. */
+  async function fetchRemotePlan(){
     const cur = await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.path + '?ref=' + CFG.branch + '&t=' + Date.now());
-    if (planSha && cur.sha !== planSha){
-      throw GhError('План уже изменился в репозитории. Нажми «Обновить», чтобы загрузить свежую версию, и повтори правку.', 409);
-    }
+    let data;
+    try { data = JSON.parse(b64Decode(cur.content)); }
+    catch (e){ throw new Error('В репозитории лежит повреждённый plan.json.'); }
+    return { sha: cur.sha, data: data };
+  }
+  function isShaConflict(err){
+    if (!err) return false;
+    if (err.status === 409) return true;
+    if (err.status === 422) return /sha|does not match|not match/i.test(String(err.message || ''));
+    return false;
+  }
+  async function putPlan(next, message, sha){
     const body = {
       message: message + ' (@' + me.login + ')',
       content: b64Encode(JSON.stringify(next, null, 2) + '\n'),
-      sha: cur.sha,
+      sha: sha,
       branch: CFG.branch
     };
-    const res = await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.path, { method: 'PUT', body: JSON.stringify(body) });
-    planSha = res.content.sha;
-    return res;
+    return await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.path, { method: 'PUT', body: JSON.stringify(body) });
   }
   async function commit(mutator, message){
     if (!isEditor || !plan) return false;
     if (saving){ toast('Идёт сохранение — подожди пару секунд'); return false; }
-    const prevPlan = plan;
-    const prevSha = planSha;
-    const next = clone(plan);
-    try { mutator(next); } catch (e) { toast('Ошибка правки: ' + e.message, 4000); return false; }
-    next.meta = next.meta || {};
-    next.meta.updatedAt = new Date().toISOString();
-    next.meta.updatedBy = me ? { login: me.login, name: me.name, avatarUrl: me.avatarUrl } : null;
     saving = true;
-    plan = next;
-    renderAll();
+    let lastErr = null;
     try {
-      await putPlan(next, message);
-      saving = false;
-      renderAll();
-      toast('Сохранено в репозитории');
-      return true;
+      let remote = await fetchRemotePlan();
+      for (let attempt = 0; attempt < 3; attempt++){
+        const next = clone(normalizePlan(remote.data));
+        try { mutator(next); }
+        catch (e){ throw new Error('Ошибка правки: ' + (e && e.message ? e.message : String(e))); }
+        next.meta = next.meta || {};
+        next.meta.updatedAt = new Date().toISOString();
+        next.meta.updatedBy = me ? { login: me.login, name: me.name, avatarUrl: me.avatarUrl } : null;
+        try {
+          const res = await putPlan(next, message, remote.sha);
+          plan = next;
+          planSha = res.content.sha;
+          saving = false;
+          renderAll();
+          toast('Сохранено в репозитории');
+          return true;
+        } catch (err){
+          lastErr = err;
+          if (!isShaConflict(err) || attempt === 2) throw err;
+          /* Пока сохраняли, кто-то ещё изменил план: загружаем свежую версию из репозитория и повторяем правку поверх неё. */
+          remote = await fetchRemotePlan();
+        }
+      }
+      throw lastErr || new Error('неизвестная ошибка');
     } catch (err){
-      plan = prevPlan;
-      planSha = prevSha;
       saving = false;
       renderAll();
       console.error(err);
       let msg = err.message || 'неизвестная ошибка';
       if (err.status === 403) msg = 'GitHub запретил запись. Нужны права участника репозитория и Contents: Read and write у токена.';
-      toast('Не удалось сохранить: ' + msg, err.status === 409 ? 6500 : 5000);
+      toast('Не удалось сохранить: ' + msg, 5000);
       return false;
     }
   }
@@ -1400,9 +1417,9 @@ footer a:hover{text-decoration:underline}
     if (st === 'todo'){ delete t.statusBy; delete t.statusAt; }
     else if (me){ t.statusBy = { login: me.login, name: me.name, avatarUrl: me.avatarUrl }; t.statusAt = new Date().toISOString(); }
   }
-  function nextMsId(){
+  function nextMsId(p){
     let max = -1;
-    plan.milestones.forEach(function(m){ const n = parseInt(String(m.id).replace(/^m/, ''), 10); if (!isNaN(n) && n > max) max = n; });
+    (p || plan).milestones.forEach(function(m){ const n = parseInt(String(m.id).replace(/^m/, ''), 10); if (!isNaN(n) && n > max) max = n; });
     return 'm' + (max + 1);
   }
   function nextMsNum(){
@@ -1455,16 +1472,21 @@ footer a:hover{text-decoration:underline}
           const ok = await commit(function(p){
             const m = findMsIn(p, ms.id);
             if (!m) return;
+            const dupNow = p.milestones.some(function(x){ return x.id !== m.id && String(x.num).trim().toLowerCase() === numKey; });
+            if (dupNow) throw new Error('Этап с номером ' + v.num + ' уже есть — выбери другой номер.');
             m.num = v.num; m.phase = v.phase; m.title = v.title; m.short = v.short; m.summary = v.summary; m.criteria = v.criteria;
             m.dependsOn = v.dependsOn.filter(function(d){ return d !== m.id; });
           }, 'План: изменён этап ' + v.num);
           return ok;
         }
-        const id = nextMsId();
+        let newId = null;
         const ok = await commit(function(p){
+          if (p.milestones.some(function(x){ return String(x.num).trim().toLowerCase() === numKey; })) throw new Error('Этап с номером ' + v.num + ' уже есть — выбери другой номер.');
+          const id = nextMsId(p);
+          newId = id;
           p.milestones.push({ id: id, num: v.num, phase: v.phase, title: v.title, short: v.short, summary: v.summary, criteria: v.criteria, dependsOn: v.dependsOn.filter(function(d){ return d !== id; }), tasks: [] });
         }, 'План: добавлен этап ' + v.num);
-        if (ok){ openState.add(id); renderMilestones(); }
+        if (ok && newId){ openState.add(newId); renderMilestones(); }
         return ok;
       }
     });
@@ -1487,7 +1509,11 @@ footer a:hover{text-decoration:underline}
     const to = idx + dir;
     if (idx < 0 || to < 0 || to >= plan.milestones.length) return;
     const label = plan.milestones[idx].num;
-    await commit(function(p){ const tmp = p.milestones[idx]; p.milestones[idx] = p.milestones[to]; p.milestones[to] = tmp; }, 'План: этап ' + label + ' перемещён');
+    await commit(function(p){
+      const i = p.milestones.findIndex(function(m){ return m.id === msId; });
+      if (i < 0 || i + dir < 0 || i + dir >= p.milestones.length) return;
+      const tmp = p.milestones[i]; p.milestones[i] = p.milestones[i + dir]; p.milestones[i + dir] = tmp;
+    }, 'План: этап ' + label + ' перемещён');
   }
   function openTaskForm(msId, taskId){
     if (!isEditor) return;
@@ -1515,10 +1541,13 @@ footer a:hover{text-decoration:underline}
           }, 'План: изменена задача «' + v.title + '»');
           return ok;
         }
-        const id = nextTaskId(ms);
-        const ok = await commit(function(p){
+        let newId = null;
+        let ok = false;
+        ok = await commit(function(p){
           const m = findMsIn(p, msId);
           if (!m) return;
+          const id = nextTaskId(m);
+          newId = id;
           const nt = { id: id, status: 'todo', title: v.title, detail: v.detail, notes: [] };
           if (v.status !== 'todo') applyStatus(nt, v.status);
           m.tasks.push(nt);
@@ -1544,13 +1573,16 @@ footer a:hover{text-decoration:underline}
     if (!isEditor || saving) return;
     const ms = findMs(msId);
     if (!ms) return;
-    const idx = ms.tasks.findIndex(function(x){ return x.id === taskId; });
-    const to = idx + dir;
-    if (idx < 0 || to < 0 || to >= ms.tasks.length) return;
-    const title = ms.tasks[idx].title;
+    const curIdx = ms.tasks.findIndex(function(x){ return x.id === taskId; });
+    const to = curIdx + dir;
+    if (curIdx < 0 || to < 0 || to >= ms.tasks.length) return;
+    const title = ms.tasks[curIdx].title;
     await commit(function(p){
       const m = findMsIn(p, msId);
-      const tmp = m.tasks[idx]; m.tasks[idx] = m.tasks[to]; m.tasks[to] = tmp;
+      if (!m) return;
+      const idx = m.tasks.findIndex(function(x){ return x.id === taskId; });
+      if (idx < 0 || idx + dir < 0 || idx + dir >= m.tasks.length) return;
+      const tmp = m.tasks[idx]; m.tasks[idx] = m.tasks[idx + dir]; m.tasks[idx + dir] = tmp;
     }, 'План: задача «' + title + '» перемещена');
   }
   function openNoteForm(msId, taskId){
@@ -1689,7 +1721,9 @@ footer a:hover{text-decoration:underline}
     const item = arr[idx];
     await commit(function(p){
       const list = p[cfg.coll];
-      const tmp = list[idx]; list[idx] = list[to]; list[to] = tmp;
+      const i = list.findIndex(function(x){ return x.id === id; });
+      if (i < 0 || i + dir < 0 || i + dir >= list.length) return;
+      const tmp = list[i]; list[i] = list[i + dir]; list[i + dir] = tmp;
     }, 'План: «' + cfg.title(item) + '» — изменён порядок');
   }
 
