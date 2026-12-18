@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T00:32:36.681Z",
+    "updatedAt": "2026-12-18T00:32:39.847Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -134,7 +134,7 @@
         },
         {
           "id": "m1t4",
-          "status": "wip",
+          "status": "done",
           "title": "Настроить .gitignore и .gitattributes",
           "detail": "Исключить сборочный мусор, кэши, сохранения и бэкапы; крупные бинарные файлы — через Git LFS при необходимости.",
           "notes": [],
@@ -143,7 +143,7 @@
             "name": "RiderFromFate",
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
-          "statusAt": "2026-12-18T00:32:36.681Z"
+          "statusAt": "2026-12-18T00:32:39.847Z"
         },
         {
           "id": "m1t5",
