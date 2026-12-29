@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-29T20:36:11.937Z",
+    "updatedAt": "2026-12-29T21:04:11.581Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -393,10 +393,16 @@
       "tasks": [
         {
           "id": "m4t1",
-          "status": "todo",
+          "status": "wip",
           "title": "Сделать главное меню",
           "detail": "Новая игра, продолжить, настройки, выход; меню открывается поверх мира и не требует отдельного уровня.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-29T21:04:11.581Z"
         },
         {
           "id": "m4t2",
