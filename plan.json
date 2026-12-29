@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-29T21:04:11.581Z",
+    "updatedAt": "2026-12-29T21:04:24.195Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -406,10 +406,16 @@
         },
         {
           "id": "m4t2",
-          "status": "todo",
+          "status": "cancelled",
           "title": "Сделать паузу и режимы ввода",
           "detail": "При паузе игра останавливается, курсор мыши работает в меню и скрыт в игре.",
-          "notes": []
+          "notes": [],
+          "statusBy": {
+            "login": "SaberFromFate",
+            "name": "RiderFromFate",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
+          },
+          "statusAt": "2026-12-29T21:04:24.195Z"
         },
         {
           "id": "m4t3",
