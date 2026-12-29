@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-29T20:36:09.084Z",
+    "updatedAt": "2026-12-29T20:36:11.937Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -366,7 +366,7 @@
         },
         {
           "id": "m3t7",
-          "status": "wip",
+          "status": "done",
           "title": "Продумать переключение камеры меню и героя",
           "detail": "Меню открывается поверх мира, камера и управление корректно переключаются между меню и игрой.",
           "notes": [],
@@ -375,7 +375,7 @@
             "name": "RiderFromFate",
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
-          "statusAt": "2026-12-29T20:36:09.084Z"
+          "statusAt": "2026-12-29T20:36:11.937Z"
         }
       ]
     },
