@@ -2,7 +2,7 @@
   "meta": {
     "app": "terra-diverge-plan",
     "version": 2,
-    "updatedAt": "2026-12-18T22:55:33.279Z",
+    "updatedAt": "2026-12-29T20:23:47.781Z",
     "updatedBy": {
       "login": "SaberFromFate",
       "name": "RiderFromFate",
@@ -313,7 +313,7 @@
         },
         {
           "id": "m3t2",
-          "status": "wip",
+          "status": "done",
           "title": "Сделать камеру от первого лица",
           "detail": "Взгляд идёт из глаз героя; есть плавный обзор, ограничения по вертикали и небольшая инерция движения.",
           "notes": [],
@@ -322,7 +322,7 @@
             "name": "RiderFromFate",
             "avatarUrl": "https://avatars.githubusercontent.com/u/78263741?v=4"
           },
-          "statusAt": "2026-12-18T21:09:00.264Z"
+          "statusAt": "2026-12-29T20:23:47.781Z"
         },
         {
           "id": "m3t3",
